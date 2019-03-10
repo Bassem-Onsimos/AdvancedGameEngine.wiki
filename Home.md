@@ -6,7 +6,7 @@ AdvancedGameEngine is a cross-platform game-engine framework created in Java. It
 
 ## What does it primarily do?
 
-* It creates a window for your game, with custom sizes.
+* It creates a resizable and scalable window for your game, with custom sizes.
 * It creates a multi-threaded game loop, one for updates and one for renders, to maximize performance. It also controls FPS with different options to suit the needs of your game.
 * It provides keyboard and mouse inputs.
 
@@ -20,22 +20,39 @@ That is how it started, but then I thought of transferring it into some kind of 
 * It provides a fully functional stopwatch, to be used in your game if needed.
 
 ## How to use it?
-1. Add AdvancedGameEngine.jar as a library to your project.
-2. Create a class Game, that extends AbstractGame.
-3. Add the constructor. 
-4. Implement all the abstract methods, which are:
+1. Place **AdvancedGameEngine.jar** in your project folder, you can find the jar file here in this repository in the folder named "dist".
 
-* public void initiate() : This method is called once by the constructor, put everything you want done before the game starts here. Anything you want to initialize should be initialized here, not in the constructor.
+2. Locate **AdvancedGameEngine.jar** in your project folder and add it as a **library** to your project, use **relative pathing**.
 
-* public void update() : This method is called continuously by the game loop, as much as the computer can actually, it is responsible for updating the game continuously. You can use the function getElapsedTime() to get the time elapsed between updates.
+3. Create a class **Game**, that extends the abstract class **AbstractGame**.
 
-* public void render(Graphics2D g) : This method is also called continuously but the game loop, it is responsible for updating what is appears on the screen during the game, each call of render is a frame drawn on the screen. You can use all the functions provided by the Graphics2D library. There are many modes in which you can adjust how frequent does this method get called, and hence how many frames per second are displayed. By default frame rate is set to 60 FPS, but you can use the function setFPSlimited() with various inputs to achieve different settings.
+4. Add the constructor:
 
-    setFPSlimited(false) will make the game loop show as much frames per second as it can, FPS will vary depending on the processor, how much a single frame takes to be drawn, and the environment in which the game runs.
+   **public Game(int width, int height, float scale) {**
 
-    setFPSlimited(true) will limit FPS to 60, which is the default setting.
+        super(width, height, scale);
 
-    setFPSlimited(true, int FPStarget) will limit FPS to whatever frame rate target you specify as an input, with a minimum of 1 and a maximum of 1000, given that the FPS target it is achievable, of course. The game loop will do its best to achieve the target, but the resulting FPS might be less depending on the conditions specified above in the unlimited FPS mode.
+   **}**
+ 
+5. Implement all the abstract methods, which are:
+
+* **public void initiate() :** This method is called once by the constructor, put everything you want done before the game starts here. Anything you want to initialize should be initialized here, not in the constructor.
+
+* **public void update() :** This method is called continuously by the game loop, as much as the computer can actually, it is responsible for updating the game continuously. You can use the function getElapsedTime() to get the time elapsed between updates.
+
+* **public void render(Graphics2D g) :** This method is also called continuously but the game loop, it is responsible for updating what is appears on the screen during the game, each call of render is a frame drawn on the screen. You can use all the functions provided by the Graphics2D library. There are many modes in which you can adjust how frequent does this method get called, and hence how many frames per second are displayed. By default frame rate is set to 60 FPS, but you can use the function setFPSlimited() with various inputs to achieve different settings.
+
+    **setFPSlimited(false)** will make the game loop show as much frames per second as it can, FPS will vary depending on the processor, how much a single frame takes to be drawn, and the environment in which the game runs.
+
+    **setFPSlimited(true)** will limit FPS to 60, which is the default setting.
+
+    **setFPSlimited(true, int FPStarget)** will limit FPS to whatever frame rate target you specify as an input, with a minimum of 1 and a maximum of 1000, given that the FPS target it is achievable, of course. The game loop will do its best to achieve the target, but the resulting FPS might be less depending on the conditions specified above in the unlimited FPS mode.
+
+6. Create a **main class** to start the project from, and in your **main function** initialize Game as follows:
+
+     **Game game = new Game(width, height, scale);**
+     
+     Where width and height are integers, specifying the game canvas' width and height in pixels, these are the pixels you'll draw on. While scale is a float that specifies how many pixels will each canvas pixel take in screen pixels. So, for example, window width will be calculated as follows: (window width = width * scale).
 
 
 So, in a nutshell, this is how to create a game using this engine. Your game now is up and running! I haven't yet said anything about how to use the various facilities provided in its library, like inputs, graphics, game panel, game menus, game states, etc. But hopefully, I will find the time to provide a full documentation of this library and all the methods it provides soon enough. Until then, you can find many games made using this game engine in my repositories, take a look at them, you'll find the whole thing pretty easy to follow. Feel free to contact me about any issues in this, or if you need help using it.
