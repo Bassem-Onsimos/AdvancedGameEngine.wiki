@@ -20,7 +20,7 @@ That is how it started, but then I thought of transferring it into some kind of 
 * It provides a fully functional stopwatch, to be used in your game if needed.
 
 ## How to use it?
-1. Place **AdvancedGameEngine.jar** in your project folder, you can find the jar file here in this repository in the folder named "dist".
+1. Place **AdvancedGameEngine.jar** in your project folder, you can find the jar file here in this repository in the folder named **"dist"**.
 
 2. Locate **AdvancedGameEngine.jar** in your project folder and add it as a **library** to your project, use **relative pathing**.
 
@@ -33,6 +33,8 @@ That is how it started, but then I thought of transferring it into some kind of 
         super(width, height, scale);
 
    **}**
+
+   Do not edit the constructor!
  
 5. Implement all the abstract methods, which are:
 
@@ -40,7 +42,7 @@ That is how it started, but then I thought of transferring it into some kind of 
 
 * **public void update() :** This method is called continuously by the game loop, as much as the computer can actually, it is responsible for updating the game continuously. You can use the function getElapsedTime() to get the time elapsed between updates.
 
-* **public void render(Graphics2D g) :** This method is also called continuously but the game loop, it is responsible for updating what is appears on the screen during the game, each call of render is a frame drawn on the screen. You can use all the functions provided by the Graphics2D library. There are many modes in which you can adjust how frequent does this method get called, and hence how many frames per second are displayed. By default frame rate is set to 60 FPS, but you can use the function setFPSlimited() with various inputs to achieve different settings.
+* **public void render(Graphics2D g) :** This method is also called continuously but the game loop, it is responsible for updating what is appears on the screen during the game, each call of render is a frame drawn on the screen. You can use all the functions provided by the Graphics2D library. There are many modes in which you can adjust how frequent does this method get called, and hence how many frames per second are displayed. By default frame rate is set to 60 FPS, but you can call the function setFPSlimited() with various inputs to achieve different settings.
 
     **setFPSlimited(false)** will make the game loop show as much frames per second as it can, FPS will vary depending on the processor, how much a single frame takes to be drawn, and the environment in which the game runs.
 
@@ -52,7 +54,11 @@ That is how it started, but then I thought of transferring it into some kind of 
 
      **Game game = new Game(width, height, scale);**
      
-     Where width and height are integers, specifying the game canvas' width and height in pixels, these are the pixels you'll draw on. While scale is a float that specifies how many pixels will each canvas pixel take in screen pixels. So, for example, window width will be calculated as follows: (window width = width * scale).
+     Where width and height are integers, specifying the game canvas' width and height in pixels, these are the actual pixels you'll draw on. 
+     
+     
+     While scale is a float that specifies how many pixels will each canvas pixel take in screen pixels. So, for example, window width will be calculated as follows: (window width = width * scale).
+When a window is resized later on, this scale variable is edited. Windows are resizable by default, but you can turn that feature off by calling the function **setResizable(false)** in the **initiate()** method.
 
 
 So, in a nutshell, this is how to create a game using this engine. Your game now is up and running! I haven't yet said anything about how to use the various facilities provided in its library, like inputs, graphics, game panel, game menus, game states, etc. But hopefully, I will find the time to provide a full documentation of this library and all the methods it provides soon enough. Until then, you can find many games made using this game engine in my repositories, take a look at them, you'll find the whole thing pretty easy to follow. Feel free to contact me about any issues in this, or if you need help using it.
