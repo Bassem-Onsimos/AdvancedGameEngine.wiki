@@ -64,4 +64,5 @@ When a window is resized later on, this scale variable is edited. Windows are re
 
 ***
 
-So, in a nutshell, this is how to create a game using this engine. Your game now is up and running! I haven't yet said anything about how to use the various facilities provided in its library, like inputs, graphics, game panel, game menus, game states, etc. But hopefully, I will find the time to provide a full documentation of this library and all the methods it provides soon enough. Until then, you can find many games made using this game engine in my repositories, take a look at them, you'll find the whole thing pretty easy to follow. Feel free to contact me about any issues in this, or if you need help using it.
+
+So, in a nutshell, this is how to create a game using this engine. Your game now is up and running! I haven't yet said anything about how to use the various features provided in its library, like inputs, graphics, game panel, game menus, game states, etc. But hopefully, I will find the time to provide a full documentation of this library and all the methods it provides soon enough. Until then, you can find many games made using this game engine in my repositories, take a look at them, you'll find the whole thing pretty easy to follow. Feel free to contact me about any issues in this, or if you need help using it.
